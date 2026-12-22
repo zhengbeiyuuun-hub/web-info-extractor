@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv 0.14.0
+        uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.14.0"
+
+      - name: Install locked dependencies
+        run: uv sync --locked --dev
+
+      - name: Run tests
+        run: uv run --no-sync pytest -q
+
+      - name: Run Ruff lint checks
+        run: uv run --no-sync ruff check .
+
+      - name: Check Ruff formatting
+        run: uv run --no-sync ruff format --check .
+
+      - name: Build wheel and source distribution
+        run: |
+          uv build
+          test -f dist/*.whl
+          test -f dist/*.tar.gz
+
+      - name: Upload Python distributions
+        uses: actions/upload-artifact@v6
+        with:
+          name: python-distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+
+      - name: Build Docker image
+        run: docker build -t web-info-extractor:ci .
