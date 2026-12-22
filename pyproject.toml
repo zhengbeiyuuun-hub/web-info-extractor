@@ -1,7 +1,7 @@
 [project]
 name = "web-info-extractor"
 version = "0.1.0"
-description = "Add your description here"
+description = "A command-line tool that prints a webpage's title, lists unique absolute HTTP and HTTPS links, and reports their count."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
