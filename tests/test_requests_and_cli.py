@@ -7,7 +7,6 @@ import requests
 from web_info_extractor import main
 from web_info_extractor.extractor import WebInfoExtractor
 
-
 URL = "https://start.test/"
 
 
@@ -33,11 +32,14 @@ def test_timeout_status_and_redirect_base(get):
     assert page.count == 1
 
 
-@pytest.mark.parametrize("error", [
-    requests.HTTPError("404 Not Found"),
-    requests.ConnectionError("Connection refused"),
-    requests.Timeout("Read timed out"),
-])
+@pytest.mark.parametrize(
+    "error",
+    [
+        requests.HTTPError("404 Not Found"),
+        requests.ConnectionError("Connection refused"),
+        requests.Timeout("Read timed out"),
+    ],
+)
 def test_request_error_includes_url_and_preserves_cause(get, error):
     if isinstance(error, requests.HTTPError):
         get.return_value.raise_for_status.side_effect = error
