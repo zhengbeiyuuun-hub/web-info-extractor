@@ -1,0 +1,34 @@
+# Local environments and version control
+**/.venv
+**/venv
+.git
+.gitignore
+**/.env
+**/.env.*
+
+# Python and tool caches
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/.tox
+
+# Coverage and build artifacts
+**/.coverage
+**/.coverage.*
+**/coverage.json
+**/coverage.xml
+**/htmlcov
+**/dist
+**/build
+**/wheels
+**/*.egg-info
+
+# Editors and local files
+**/.vscode
+**/.idea
+**/*.iml
+**/*.log
+**/.DS_Store
+**/Thumbs.db
